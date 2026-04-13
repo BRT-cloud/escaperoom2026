@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>장애이해 방탈출 게임</title>
+    <!-- Google Fonts: Cyberpunk / Modern feel -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Noto+Sans+KR:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Dashboard Header -->
+        <header class="app-header">
+            <h1 class="logo">ESCAPE <span>THE BARRIER</span></h1>
+            <div class="stage-indicator" id="stage-indicator">STAGE 1 / 5</div>
+        </header>
+
+        <!-- Main Game Area -->
+        <main id="game-container" class="game-container">
+            <!-- Stage content will be injected here -->
+        </main>
+
+        <!-- Common UI Elements -->
+        <div id="toast-container" class="toast-container"></div>
+        <div id="modal-container" class="modal-container hidden">
+            <div class="modal-content glass-panel">
+                <h2 id="modal-title" class="neon-text">STAGE CLEARED</h2>
+                <div class="question-box">
+                    <p class="question">왜 이 장치(또는 배려)가 필요했을까요?</p>
+                    <p id="modal-message" class="message"></p>
+                </div>
+                <button id="next-stage-btn" class="neon-btn">다음 단계로 이동</button>
+            </div>
+        </div>
+
+        <!-- Start Screen -->
+        <div id="start-screen" class="full-overlay glass-panel">
+            <div class="start-content">
+                <h1 class="neon-title">장애이해<br>방탈출 게임</h1>
+                <p>우리는 누구나 불편함을 마주할 수 있습니다.<br>각 스테이지의 문제를 해결하며 그들의 세상을 이해해 보세요.</p>
+                <button id="start-btn" class="neon-btn lg">시스템 접속</button>
+            </div>
+        </div>
+    </div>
+
+    <audio id="bgm" src="bgm.mp3" loop></audio>
+    <script src="js/app.js"></script>
+</body>
+</html>
