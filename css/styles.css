@@ -201,16 +201,21 @@ body {
 }
 
 .modal-content {
-  padding: 40px;
-  max-width: 500px;
+  padding: 50px;
+  max-width: 700px;
   width: 90%;
   text-align: center;
+}
+
+.modal-content #modal-title {
+  font-size: 2.2rem;
+  margin-bottom: 25px;
 }
 
 .question-box {
   background: rgba(0,0,0,0.5);
   border-left: 4px solid var(--neon-pink);
-  padding: 20px;
+  padding: 25px;
   margin-bottom: 30px;
   text-align: left;
 }
@@ -218,13 +223,13 @@ body {
 .question-box .question {
   color: var(--neon-pink);
   font-weight: 700;
-  margin-bottom: 10px;
-  font-size: 1.1rem;
+  margin-bottom: 15px;
+  font-size: 1.25rem;
 }
 
 .question-box .message {
-  line-height: 1.6;
-  font-size: 1rem;
+  line-height: 1.7;
+  font-size: 1.15rem;
 }
 
 /* Toasts */
@@ -292,6 +297,14 @@ body {
 }
 
 /* Stage 1: Visual */
+.stage1-container {
+  width: 100%;
+  max-width: 600px;
+  border: 2px solid var(--neon-blue);
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
+  overflow: hidden;
+}
 .stage1-blur {
   filter: blur(12px);
   transition: filter 0.3s;
@@ -301,8 +314,6 @@ body {
   height: 300px;
   position: relative;
   background: rgba(255,255,255,0.05);
-  border: 1px dashed var(--panel-border);
-  border-radius: 10px;
   cursor: crosshair;
 }
 .hidden-key {
@@ -464,13 +475,19 @@ body {
   100% { background: rgba(255, 0, 0, 0.4); box-shadow: inset 0 0 50px rgba(255,0,0,0.8); }
 }
 .visual-alarm-btn {
-  background: #333; border: 2px solid #555;
-  border-radius: 10px; cursor: pointer;
-  color: white; padding: 20px;
-  font-size: 1.2rem; font-weight: bold;
+  background: #e3242b; border: 5px solid #b31b20;
+  border-radius: 50%; cursor: pointer;
+  color: white; padding: 0;
+  width: 130px; height: 130px;
+  font-size: 1.3rem; font-weight: bold;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.3s ease;
+  word-break: keep-all; line-height: 1.4; text-align: center;
 }
 .visual-alarm-btn.active {
-  border-color: #f00; background: #800; color: #fff;
+  border-color: #ff0000; background: #ff3b3b; color: #fff;
+  width: auto; height: auto; border-radius: 20px; padding: 30px;
 }
 
 /* Stage 8: Kiosk */
@@ -566,8 +583,9 @@ body {
 .hidden-key.revealed {
   background-image: url('../assets/icon_acoustic.png');
   background-size: contain;
+  background-position: center;
   background-repeat: no-repeat;
   background-color: transparent !important;
-  box-shadow: 0 0 20px yellow;
-  border-radius: 10px;
+  filter: drop-shadow(0 0 15px yellow) drop-shadow(3px 5px 5px rgba(0,0,0,0.8));
+  border: none;
 }

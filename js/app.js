@@ -48,8 +48,10 @@ function createStage1(onClear) {
     container.innerHTML = `
         <h2 class="neon-title" style="font-size:2rem; margin-bottom: 10px;">STAGE 1</h2>
         <p class="stage-instruction">화면이 잘 보이지 않습니다.<br>소리에 의존하여 숨겨진 시스템(버튼)의 위치를 찾아 활성화하세요.</p>
-        <div class="stage1-area stage1-blur" id="stage1-area">
-            <div id="hidden-target" class="hidden-key" style="top: 40%; left: 70%;"></div>
+        <div class="stage1-container" style="width: 100%; max-width: 600px; margin: 0 auto; border: 3px solid var(--neon-blue); border-radius: 12px; box-shadow: 0 0 20px var(--neon-blue); overflow: hidden; isolation: isolate; background: rgba(0,0,0,0.5);">
+            <div class="stage1-area stage1-blur" id="stage1-area" style="border: none !important; border-radius: 0;">
+                <div id="hidden-target" class="hidden-key" style="top: 35%; left: 50%; transform: translate(-50%, -50%); width: 60px; height: 60px;"></div>
+            </div>
         </div>
     `;
     const area = container.querySelector('#stage1-area');
@@ -101,14 +103,18 @@ function createStage2(onClear) {
     const container = document.createElement('div');
     container.className = 'stage-wrapper';
     container.innerHTML = `
-        <h2 class="neon-title" style="font-size:2rem; margin-bottom: 10px;">STAGE 2</h2>
-        <p class="stage-instruction">오디오에서 재생되는 암호를 듣고 입력하세요.<br>(소리가 들리지 않는 상황을 가정합니다.)</p>
-        <div class="speaker-icon">🔈</div>
-        <div style="display: flex; gap: 10px; margin-top: 20px;">
+        <div style="position: absolute; top:0; left:0; width:100%; height:100%; z-index:-1; 
+                    background-image: url('assets/bg_stage2.png'); background-size: cover; 
+                    background-position: center; filter: brightness(0.5);">
+        </div>
+        <h2 class="neon-title" style="font-size:2rem; margin-bottom: 10px; z-index:10; position:relative;">STAGE 2</h2>
+        <p class="stage-instruction" style="z-index:10; position:relative; background: rgba(0,0,0,0.6); padding: 5px 10px; border-radius: 5px; font-weight:bold;">오디오에서 재생되는 암호를 듣고 입력하세요.<br>(소리가 들리지 않는 상황을 가정합니다.)</p>
+        <div class="speaker-icon" style="z-index:10; position:relative;">🔈</div>
+        <div style="display: flex; gap: 10px; margin-top: 20px; z-index:10; position:relative;">
             <input type="text" id="password-input" placeholder="암호 입력" style="padding: 10px; font-size: 1rem; border-radius: 5px; outline: none; border: 2px solid var(--neon-blue); background: rgba(0,0,0,0.5); color: white; text-align: center;">
             <button id="submit-btn" class="neon-btn">해제</button>
         </div>
-        <div style="margin-top: 40px;">
+        <div style="margin-top: 40px; z-index:10; position:relative;">
             <button id="toggle-subtitles" class="neon-btn" style="border-color: var(--neon-pink); color: var(--neon-pink);">자막 모드 켜기</button>
         </div>
     `;
@@ -227,9 +233,10 @@ function createStage5(onClear) {
     const container = document.createElement('div');
     container.className = 'stage-wrapper';
     container.innerHTML = `
-        <h2 class="neon-title" style="font-size:2rem; margin-bottom: 10px;">STAGE 5</h2>
-        <p class="stage-instruction">다음 지시사항에 따라 올바른 시스템 종료 프로토콜을 활성화하세요.</p>
-        <div id="text-box" class="complex-text-box">
+        <div style="position: absolute; top:0; left:0; width:100%; height:100%; z-index:-1; background-image: url('assets/bg_stage5.png'); background-size: cover; background-position: center; filter: brightness(0.4);"></div>
+        <h2 class="neon-title" style="font-size:2rem; margin-bottom: 10px; z-index:10; position:relative;">STAGE 5</h2>
+        <p class="stage-instruction" style="z-index:10; position:relative; background: rgba(0,0,0,0.6); padding: 5px 10px; border-radius: 5px; font-weight:bold;">다음 지시사항에 따라 올바른 시스템 종료 프로토콜을 활성화하세요.</p>
+        <div id="text-box" class="complex-text-box" style="z-index:10; position:relative;">
             <div class="hard-version">
                 [시스템 규정 제 4조 1항]<br>
                 본 기기의 전원을 안전하게 차단하기 위해서는 관리자 권한으로 시스템 캐시를 비우고 로그아웃을 수행한 후, 
@@ -240,10 +247,10 @@ function createStage5(onClear) {
                 <span class="emoji-icon">2️⃣</span> 그 다음, 빨간색 버튼(종료)을 꾹 눌러주세요.
             </div>
         </div>
-        <div style="margin-bottom: 30px;">
+        <div style="margin-bottom: 30px; z-index:10; position:relative;">
             <button id="easy-mode-btn" class="neon-btn" style="border-color: var(--neon-green); color: var(--neon-green);">이지 리드(Easy-Read) 모드 변경</button>
         </div>
-        <div style="display: flex; gap: 20px;">
+        <div style="display: flex; gap: 20px; z-index:10; position:relative;">
             <button class="neon-btn action-btn bg-gray" data-action="logout">로그아웃</button>
             <button class="neon-btn action-btn" data-action="red-btn" style="border-color: red; color: red;">적색 종료 스위치</button>
         </div>
@@ -378,37 +385,59 @@ function createStage7(onClear) {
         <h2 class="neon-title" style="font-size:2rem; margin-bottom: 5px;">STAGE 7</h2>
         <p class="stage-instruction" style="background: rgba(0,0,0,0.5); padding: 5px; border-radius: 5px; font-weight: bold; margin-bottom: 20px;">청각장애인이 화재 경고를 들을 수 있는 방법은?</p>
         
-        <div style="display: flex; gap: 10px; margin-bottom: 20px; justify-content: center; z-index: 10; position: relative;">
+        <div style="display: flex; gap: 10px; margin-bottom: 10px; justify-content: center; z-index: 10; position: relative;">
             <input type="text" id="stage7-input" placeholder="정답 입력" style="padding: 10px; font-size: 1rem; border-radius: 5px; background: rgba(0,0,0,0.7); color: white; border: 2px solid var(--neon-blue); text-align: center;">
             <button id="stage7-submit" class="neon-btn">입력</button>
         </div>
+        <div style="text-align: center; margin-bottom: 20px; z-index: 10; position: relative;">
+            <p id="stage7-hint" style="color: var(--neon-pink); font-weight: bold; margin-bottom: 10px; font-size: 1.1rem; text-shadow: 0 0 5px var(--neon-pink);">초성 힌트: ㅅ ㄱ ㄱ ㅂ ㄱ</p>
+            <button id="stage7-pass" class="neon-btn hidden" style="border-color: #ff5555; color: #ff5555;">1회 패스권 사용</button>
+        </div>
 
         <div class="alarm-room" id="alarm-room">
-            <button class="visual-alarm-btn hidden" id="alarm-btn" style="display: none;">시각 경보기<br>작동</button>
+            <button class="visual-alarm-btn hidden" id="alarm-btn" style="display: none;">시각경보기</button>
         </div>
     `;
     const alarmRoom = container.querySelector('#alarm-room');
     const alarmBtn = container.querySelector('#alarm-btn');
     const inputFld = container.querySelector('#stage7-input');
     const submitBtn = container.querySelector('#stage7-submit');
+    const passBtn = container.querySelector('#stage7-pass');
+
+    let failCount = 0;
 
     submitBtn.addEventListener('click', () => {
         const val = inputFld.value.replace(/\s+/g, "");
         if (val === "시각경보기") {
             UI.showToast("정답입니다! 시각 경보기를 찾았습니다.", 2000);
-            alarmBtn.style.display = "block";
+            alarmBtn.style.display = "flex";
             alarmBtn.classList.remove('hidden');
             inputFld.disabled = true;
             submitBtn.disabled = true;
+            passBtn.classList.add('hidden');
         } else {
+            failCount++;
             UI.showToast("틀렸습니다. 다른 방법을 생각해 보세요.", 1500);
             inputFld.value = "";
+            
+            if (failCount >= 1) {
+                passBtn.classList.remove('hidden');
+            }
         }
+    });
+
+    passBtn.addEventListener('click', () => {
+        UI.showToast("패스권을 사용했습니다! 정답: 시각경보기", 2000);
+        alarmBtn.style.display = "flex";
+        alarmBtn.classList.remove('hidden');
+        inputFld.disabled = true;
+        submitBtn.disabled = true;
+        passBtn.disabled = true;
     });
 
     alarmBtn.addEventListener('click', () => {
         alarmBtn.classList.add('active');
-        alarmBtn.innerText = "대피!!";
+        alarmBtn.innerText = "화재가 발생하였습니다. 어서 밖으로 대피하세요.";
         alarmRoom.classList.add('flashing');
         
         setTimeout(() => {
@@ -547,18 +576,19 @@ function createStage10(onClear) {
     const container = document.createElement('div');
     container.className = 'stage-wrapper';
     container.innerHTML = `
-        <h2 class="neon-title" style="font-size:2rem; margin-bottom: 10px;">STAGE 10</h2>
-        <p class="stage-instruction">다음 지시문을 읽고 알맞은 행동을 '순서대로' 실행하세요.</p>
+        <div style="position: absolute; top:0; left:0; width:100%; height:100%; z-index:-1; background-image: url('assets/bg_stage10.png'); background-size: cover; background-position: center; filter: brightness(0.5);"></div>
+        <h2 class="neon-title" style="font-size:2rem; margin-bottom: 10px; z-index:10; position:relative;">STAGE 10</h2>
+        <p class="stage-instruction" style="z-index:10; position:relative; background: rgba(0,0,0,0.6); padding: 5px 10px; border-radius: 5px; font-weight:bold;">다음 지시문을 읽고 알맞은 행동을 '순서대로' 실행하세요.</p>
         
-        <div class="jargon-text" id="jargon-text">
+        <div class="jargon-text" id="jargon-text" style="z-index:10; position:relative; margin-bottom:10px;">
             [절차 10-A]<br>
             귀하는 우선적으로 본 시설의 출입구 개방 장치를 물리적으로 인가동작(당김)하여야 하며,<br>
             이어서 외부로 향하는 보행로를 따라 이탈을 수행하여 최종적으로 본 탈출 시퀀스를 종료(귀가)해야 합니다.
         </div>
         
-        <button id="aac-toggle-btn" class="neon-btn" style="margin-top: 15px; border-color: var(--neon-green); color: var(--neon-green);">그림 기호 (AAC) 모드로 보기</button>
+        <button id="aac-toggle-btn" class="neon-btn" style="margin-top: 15px; border-color: var(--neon-green); color: var(--neon-green); z-index:10; position:relative;">그림 기호 (AAC) 모드로 보기</button>
         
-        <div class="aac-container">
+        <div class="aac-container" style="z-index:10; position:relative;">
             <div class="aac-card" data-action="home"><div class="aac-icon">🏠</div>집에 가다</div>
             <div class="aac-card" data-action="run"><div class="aac-icon">🏃</div>나가다</div>
             <div class="aac-card" data-action="pull"><div class="aac-icon">🚪</div>문 당기다</div>
@@ -663,6 +693,16 @@ class App {
     loadStage(stageIndex) {
         this.gameContainer.innerHTML = '';
         store.setState({ currentStage: stageIndex });
+        
+        const bgm = document.getElementById('bgm');
+        if (bgm) {
+            if (stageIndex === 2 || stageIndex === 7) {
+                bgm.volume = 0.02; // 청각장애 체험을 위해 아주 작은 소리로 변경
+            } else {
+                bgm.volume = 0.3; // 기본 볼륨 복귀
+            }
+        }
+
         if (stageIndex > store.getState().maxStage) {
             this.showEnding();
             return;

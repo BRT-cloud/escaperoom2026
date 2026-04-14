@@ -7,8 +7,10 @@ export function createStage1(onClear) {
     container.innerHTML = `
         <h2 class="neon-title" style="font-size:2rem; margin-bottom: 10px;">STAGE 1</h2>
         <p class="stage-instruction">화면이 잘 보이지 않습니다.<br>소리에 의존하여 숨겨진 시스템(버튼)의 위치를 찾아 활성화하세요.</p>
-        <div class="stage1-area stage1-blur" id="stage1-area">
-            <div id="hidden-target" class="hidden-key" style="top: 40%; left: 70%;"></div>
+        <div class="stage1-container" style="width: 100%; max-width: 600px; margin: 0 auto; border: 3px solid var(--neon-blue); border-radius: 12px; box-shadow: 0 0 20px var(--neon-blue); overflow: hidden; isolation: isolate; background: rgba(0,0,0,0.5);">
+            <div class="stage1-area stage1-blur" id="stage1-area" style="border: none !important; border-radius: 0;">
+                <div id="hidden-target" class="hidden-key" style="top: 40%; left: 70%;"></div>
+            </div>
         </div>
     `;
 
